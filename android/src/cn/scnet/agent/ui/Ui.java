@@ -57,7 +57,7 @@ public final class Ui {
     public static final List<Palette> PALETTES = new ArrayList<>();
 
     static {
-        add("claude", "暖砂", "#C15F3C", "#A44A2C", "#F2E4DC", "#FAF3EF", "#F7F5F2",
+        add("sand", "暖砂", "#C15F3C", "#A44A2C", "#F2E4DC", "#FAF3EF", "#F7F5F2",
                 "#FFFFFF", "#F1EDE7", "#1F1E1D", "#5D5A57", "#8F8A84", "#E6DFD7", "#EFE9E2");
         add("scnet", "SCNet 红", "#C4161C", "#9E1116", "#F8E3E3", "#FDF4F4", "#F7F5F3",
                 "#FFFFFF", "#F1EDEA", "#1F1B1A", "#5D5553", "#8F8785", "#E7DFDC", "#F0EAE7");
@@ -83,7 +83,7 @@ public final class Ui {
                 surface, surfaceAlt, text, textSub, textFaint, border, hairline));
     }
 
-    public static String paletteId = "claude";
+    public static String paletteId = "sand";
     public static boolean dark = false;
 
     public static int bg;
@@ -112,7 +112,7 @@ public final class Ui {
     public static boolean zh = true;
 
     static {
-        apply("claude", false);
+        apply("sand", false);
     }
 
     private Ui() {
@@ -129,7 +129,7 @@ public final class Ui {
 
     /** 切换配色 + 深色。深色下刻意不用纯黑（和 ArkTS 版一致）。 */
     public static void apply(String paletteIdValue, boolean darkMode) {
-        Palette p = find(paletteIdValue == null ? "claude" : paletteIdValue);
+        Palette p = find(paletteIdValue == null ? "sand" : paletteIdValue);
         paletteId = p.id;
         dark = darkMode;
         accent = p.accent;

@@ -181,7 +181,7 @@ POST https://api.scnet.cn/api/gw/v1/chat/completions  -H "Authorization: Bearer 
 ```
 
 模型 ID 示例：`glm-5.3-flash`、`glm-5.3`、`deepseek-v4.1-flash`、`deepseek-v4-pro`、`kimi-k3`、
-`kimi-k2.7-code`、`qwen3.8-max`、`qwen3.8-flash`、`minimax-m3`、`claude-sonnet-5`、`gpt-5.6-terra-lite`。
+`kimi-k2.7-code`、`qwen3.8-max`、`qwen3.8-flash`、`minimax-m3`、`gpt-5.6-terra-lite`。
 
 ---
 

@@ -22,7 +22,7 @@ export interface Palette {
 /** 可选主题（主色 + 背景微调）。顺序就是设置页里的排列顺序。 */
 export const PALETTES: Palette[] = [
   {
-    id: 'claude', name: '暖砂',
+    id: 'sand', name: '暖砂',
     accent: '#C15F3C', accentDeep: '#A44A2C', accentSoft: '#F2E4DC', accentGhost: '#FAF3EF',
     bg: '#F7F5F2', surface: '#FFFFFF', surfaceAlt: '#F1EDE7',
     text: '#1F1E1D', textSub: '#5D5A57', textFaint: '#8F8A84',
@@ -91,7 +91,7 @@ export class Theme {
   static accentDeep: string = '#A44A2C';
   static accentSoft: string = '#F2E4DC';
   static accentGhost: string = '#FAF3EF';
-  static paletteId: string = 'claude';
+  static paletteId: string = 'sand';
 
   /**
    * 切换主题。改完要让它生效：调用方 bump AppStorage('themeVersion')，
@@ -220,7 +220,7 @@ export class Theme {
   static border: string = '#E6DFD7';
   static hairline: string = '#EFE9E2';
 
-  /** 标题字体：Claude 那种衬线感。设备没有 serif 时会自动回落到系统字体。 */
+  /** 标题字体：衬线字体。设备没有 serif 时会自动回落到系统字体。 */
   static readonly fontDisplay: string = 'serif';
   static readonly fontBody: string = 'HarmonyOS Sans';
 

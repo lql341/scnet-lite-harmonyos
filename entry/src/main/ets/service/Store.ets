@@ -231,7 +231,7 @@ class Store {
   }
 
   getTheme(): string {
-    return this.readString(KEY_THEME, 'claude');
+    return this.readString(KEY_THEME, 'sand');
   }
 
   setTheme(value: string): void {

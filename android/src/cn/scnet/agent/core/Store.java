@@ -101,7 +101,7 @@ public class Store {
 
     // ---- 外观 ----
     public String getTheme() {
-        return read("themePalette", "claude");
+        return read("themePalette", "sand");
     }
 
     public void setTheme(String v) {
