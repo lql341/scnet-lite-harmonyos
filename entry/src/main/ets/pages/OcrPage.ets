@@ -125,6 +125,10 @@ struct OcrPage {
       this.errorMsg = L.t('先选择一个文件', 'Pick a file first');
       return;
     }
+    const uri: string = this.previewUri;
+    const fileName: string = this.fileName;
+    const mode: string = this.mode;
+    const convertTarget: string = this.convertTarget;
     this.busy = true;
     this.errorMsg = '';
     this.lines = [];
@@ -136,17 +140,21 @@ struct OcrPage {
         key = access.key;
       }
       // 读文件
-      const file = fs.openSync(this.previewUri, fs.OpenMode.READ_ONLY);
-      const stat = fs.statSync(file.fd);
-      const buffer: ArrayBuffer = new ArrayBuffer(stat.size);
-      fs.readSync(file.fd, buffer);
-      fs.closeSync(file);
-      const bytes: Uint8Array = new Uint8Array(buffer);
-      const mime: string = mimeOf(this.fileName);
+      const file: fs.File = await fs.open(uri, fs.OpenMode.READ_ONLY);
+      let bytes: Uint8Array;
+      try {
+        const size: number = (await fs.stat(file.fd)).size;
+        const buffer: ArrayBuffer = new ArrayBuffer(size);
+        await fs.read(file.fd, buffer);
+        bytes = new Uint8Array(buffer);
+      } finally {
+        await fs.close(file);
+      }
+      const mime: string = mimeOf(fileName);
 
-      let task: DocTask = this.mode === 'parse'
-        ? await docAi.submitParse(key, bytes, this.fileName, mime)
-        : await docAi.submitConvert(key, bytes, this.fileName, mime, this.convertTarget);
+      let task: DocTask = mode === 'parse'
+        ? await docAi.submitParse(key, bytes, fileName, mime)
+        : await docAi.submitConvert(key, bytes, fileName, mime, convertTarget);
       this.taskId = task.taskId;
       this.taskStatus = task.status;
 
@@ -167,7 +175,7 @@ struct OcrPage {
           : L.t('任务失败', 'Task failed');
       } else if (task.status === 'succeeded' && task.results.length > 0) {
         const url: string = task.results[0];
-        if (this.mode === 'convert') {
+        if (mode === 'convert') {
           // 转换结果是文件：直接给链接（可复制/打开）
           this.lines = [url];
           this.notice = L.t('转换完成，结果链接已放在下方（3 天内有效）',
