@@ -227,9 +227,8 @@ class Uploader {
     let data: ArrayBuffer | null = null;
     let file: fs.File | null = null;
     try {
-      file = fs.openSync(uri, fs.OpenMode.READ_ONLY);
-      const stat = fs.statSync(file.fd);
-      size = stat.size;
+      file = await fs.open(uri, fs.OpenMode.READ_ONLY);
+      size = (await fs.stat(file.fd)).size;
       if (size <= 0) {
         this.lastError = `文件为空（0 字节）：${displayName}`;
         return null;
@@ -238,8 +237,8 @@ class Uploader {
         this.lastError = `文件超过 40MB：${Math.round(size / 1048576)}MB`;
         return null;
       }
-      const buffer = new ArrayBuffer(size);
-      fs.readSync(file.fd, buffer);
+      const buffer: ArrayBuffer = new ArrayBuffer(size);
+      await fs.read(file.fd, buffer);
       data = buffer;
     } catch (e) {
       const err = e as BusinessError;
@@ -250,7 +249,7 @@ class Uploader {
     } finally {
       if (file !== null) {
         try {
-          fs.closeSync(file);
+          await fs.close(file);
         } catch (e) {
           // 忽略
         }
